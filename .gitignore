@@ -1,0 +1,9 @@
+# Local environment overrides
+.env
+
+# Extra CA certificates (e.g. a corporate proxy) – never commit
+petclinic/certs/*.pem
+
+# IDE / local tooling
+.idea/
+.cplt-maven/
