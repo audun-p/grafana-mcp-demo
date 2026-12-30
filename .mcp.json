@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "grafana": {
+      "type": "http",
+      "url": "http://localhost:${GRAFANA_MCP_PORT:-18000}/mcp"
+    }
+  }
+}
