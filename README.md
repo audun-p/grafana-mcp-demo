@@ -15,10 +15,13 @@ flowchart LR
     prom[("🗄️ Prometheus<br/>stores the metrics")]
     app["🐾 PetClinic<br/>demo web app"]
     load["🚦 Load generator<br/>fake users"]
+    renderer["🖼️ Image renderer<br/>turns panels into images"]
 
     you -->|"Make a graph of<br/>incoming requests"| ai
     ai -->|"looks up metrics,<br/>tests queries,<br/>saves panels"| mcp
     mcp --> grafana
+    grafana -->|"renders<br/>panels"| renderer
+    mcp -.->|"image back to<br/>the assistant"| ai
     grafana -->|reads| prom
     load -->|traffic| app
     app -->|metrics| prom
@@ -34,8 +37,9 @@ flowchart LR
 
 ## Quick start
 
-You need **Docker** and **[Claude Code](https://claude.com/claude-code)**. A Claude Pro or Max subscription works,
-and so do Amazon Bedrock, Vertex AI and an API key.
+You need **Docker** and an **AI assistant that can use MCP servers**. The steps below use
+[Claude Code](https://claude.com/claude-code). For Cursor, VS Code, Codex and others, see *Using another AI client*
+further down.
 
 Written for macOS. On Linux or Windows, ask your AI assistant to adapt the commands.
 
@@ -70,13 +74,14 @@ These are the prompts used in the article, in order:
    > side on each row. Leave out the per-URI latency panels, the table and saturation for now. To keep it readable, only
    > show /oups, /owners* and a total.
 2. > Sum only the data that is shown.
-3. > When I select a single URI, the panels fail with: `parse error: unknown escape sequence U+002F '/'`. Fix it in all
-   > panels.
-
-   Only if you hit this error. If something else breaks, paste that error instead.
-4. > Add best-practice USE panels below RED.
-5. > Harmonize the graphs and the overall visual style, for example line width, legends and colors. Use double line
+3. > Add best-practice USE panels below RED.
+4. > Harmonize the graphs and the overall visual style, for example line width, legends and colors. Use double line
    > thickness in graphs.
+
+If a panel breaks when you select a single URI, paste the error into the assistant. For example:
+
+> When I select a single URI, the panels fail with: `parse error: unknown escape sequence U+002F '/'`. Fix it in all
+> panels.
 
 Open the link the assistant gives you. Grafana is at http://localhost:13000, with login `admin` / `admin`.
 
